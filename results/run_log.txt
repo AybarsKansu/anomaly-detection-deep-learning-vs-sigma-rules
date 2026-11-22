@@ -1,0 +1,56 @@
+1) loading logs
+attack         False  True 
+source test                
+apache False    2405   5385
+       True     1030   2310
+auth   False     434      6
+       True      186      2
+dns    False  155305  37825
+       True    66560  16210
+2) rules
+3) machine learning models
+4) evaluation
+                               precision  recall  ...    fpr  false_alerts_per_day
+Rules (SigmaHQ only)               1.000   0.052  ...  0.000                 0.000
+Rules (SigmaHQ + custom)           0.416   0.126  ...  0.049              2740.809
+Isolation Forest                   0.035   0.008  ...  0.062              3478.527
+Logistic Regression                0.992   0.987  ...  0.002               120.869
+Random Forest                      0.996   0.996  ...  0.001                55.016
+Autoencoder                        0.965   0.986  ...  0.010               552.663
+Rules + Autoencoder (OR)           0.826   0.989  ...  0.057              3224.285
+Rules + Isolation Forest (OR)      0.248   0.132  ...  0.109              6181.824
+
+[8 rows x 5 columns]
+                      Rules (SigmaHQ only)  ...  (test lines)
+dnsteal                               0.00  ...       15916.0
+traceroute                            0.00  ...           1.0
+dns_scan                              0.00  ...         124.0
+network_scan                          0.00  ...          28.0
+service_scan                          0.01  ...         137.0
+dirb                                  0.00  ...        1341.0
+wpscan                                1.00  ...         958.0
+webshell_upload                       0.00  ...           1.0
+webshell_cmd                          0.00  ...          14.0
+privilege_escalation                  0.00  ...           2.0
+
+[10 rows x 9 columns]
+5) supervised models on unseen attack types (leave one attack type out)
+                      Random Forest  Logistic Regression  normal training
+dnsteal                        0.00                 0.00             1.00
+traceroute                     1.00                 0.00             1.00
+dns_scan                       0.03                 0.01             0.85
+network_scan                   0.25                 0.00             0.46
+service_scan                   0.25                 0.05             0.69
+dirb                           1.00                 1.00             1.00
+wpscan                         1.00                 1.00             1.00
+webshell_upload                1.00                 1.00             1.00
+webshell_cmd                   0.57                 0.57             0.79
+privilege_escalation           0.00                 0.00             1.00
+6) evasion experiment
+                                          Rules (SigmaHQ only)  ...   Autoencoder
+Spoofed browser User-Agent (web attacks)          0.41 -> 0.00  ...  1.00 -> 1.00
+Low-and-slow web attack (1 request / 5 s)         0.41 -> 0.41  ...  1.00 -> 1.00
+Short DNS labels (exfiltration)                   0.00 -> 0.00  ...  0.98 -> 0.98
+
+[3 rows x 6 columns]
+done -> results\results.md

@@ -1,0 +1,42 @@
+source,attack_lines,flagged,reason
+apache,20,20,The logs show a series of GET requests to non-existent URLs from the same IP address with a user-agent string that is commonly used by automated tools. This pattern suggests potential reconnaissance or scanning activity.
+apache,20,20,The repeated GET requests to non-existent paths from the same IP address suggest a potential directory traversal or file enumeration attempt.
+apache,20,20,The logs show a series of GET requests to non-existent URLs from the same IP address with an outdated user-agent string. This pattern is indicative of automated scanning or reconnaissance activity.
+apache,20,20,"Multiple HEAD requests targeting various WordPress themes with a user-agent string indicating WPScan usage, which is commonly used for scanning and identifying vulnerabilities in WordPress installations."
+apache,20,20,Multiple HEAD requests targeting various paths related to timthumb.php and other potential vulnerabilities suggest a scanning activity using WPScan tool.
+apache,20,20,Multiple HEAD requests targeting various timthumb.php and thumb.php files suggest a scan or reconnaissance activity using WPScan tool.
+apache,20,20,Multiple HEAD requests targeting various paths related to known vulnerable scripts (timthumb.php and thumb.php) suggest a scanning activity using WPScan tool for vulnerabilities in WordPress themes.
+apache,20,19,Multiple HEAD requests with attachment_id parameters from the same IP address and user agent indicating a WPScan tool usage for reconnaissance activities.
+apache,0,0,"The log entries appear to be normal user activity accessing the WordPress site's resources such as CSS, JS files and AJAX requests. There are no signs of brute forcing, scanning or other malicious activities."
+apache,0,12,Multiple requests from the same IP (10.143.2.25) for various WordPress plugin files and AJAX endpoints suggest potential reconnaissance or probing activities.
+apache,0,2,POST requests to /wp-admin/admin-ajax.php may indicate attempts at exploiting or interacting with administrative functionalities of WordPress which could be part of reconnaissance or exploitation activities.
+apache,0,0,All requests appear to be normal user activity accessing static resources on the WordPress site.
+apache,0,0,"The log entries appear to be normal user activity accessing the WordPress site's resources. There are no signs of brute forcing, scanning, or other malicious activities."
+apache,0,1,POST request to wp-admin/admin-ajax.php may indicate interaction with administrative functions or AJAX endpoints which could be exploited for malicious purposes.
+apache,0,0,All requests appear to be normal user activity or resource loading for a WordPress site without any signs of malicious behavior.
+apache,0,0,"All activities observed are normal user interactions with the WordPress site, including CSS and JS file requests, plugin assets, and typical POST requests to admin-ajax.php which could be part of regular site functionality or user interaction."
+auth,2,1,"User jhall used sudo to run a command as root that reads the /etc/shadow file, which is sensitive and often indicative of privilege escalation or reconnaissance activities."
+auth,0,0,"All log entries are related to normal cron activity and system sessions being opened or closed. No signs of reconnaissance, scanning, brute forcing, exploitation, web shells, privilege escalation, or data exfiltration."
+auth,0,2,SSH login by jhall followed by immediate disconnection suggests potential reconnaissance or failed brute force attempt.
+auth,0,0,All log entries are related to normal cron job execution activities without any signs of unauthorized access or suspicious behavior.
+auth,0,0,All log entries are related to normal cron activity sessions opening and closing for the root user.
+auth,0,0,All log entries are related to cron jobs running under the root user. There is no indication of any unauthorized activity or attacks.
+auth,0,0,"All log entries are related to normal cron activity and system sessions being opened and closed. No signs of reconnaissance, scanning, brute forcing, exploitation, web shells, privilege escalation or data exfiltration."
+auth,0,0,No suspicious activity detected. All entries are related to normal cron jobs executing under the root user.
+auth,0,0,
+dns,8,7,"Multiple DNS queries for unusual domain names with long strings of characters, which are often indicative of phishing or malware activities."
+dns,8,8,Multiple DNS queries for obfuscated domain names that appear to be attempting to resolve potentially malicious URLs. The repeated pattern and unusual naming suggest possible reconnaissance or exfiltration activity.
+dns,1,1,The queried domain 'customers_2014.xlsx.email-19.kennedy-mendoza.info' appears to be a phishing or malicious URL attempting to lure users into downloading an Excel file that could contain malware.
+dns,1,1,The query for a suspicious file name (payroll_2018.xlsx) from an external IP address could indicate phishing or data exfiltration.
+dns,1,1,The query for a suspicious file name 'payroll_2017.xlsx' from an internal IP address could indicate phishing or social engineering attempt to download malicious content.
+dns,16,14,Multiple DNS queries for obfuscated URLs that appear to be phishing attempts targeting a payroll document. The consistent IP address (195.128.194.168) associated with these requests suggests malicious activity.
+dns,11,7,Repeated DNS queries for obfuscated URLs related to payroll files suggest potential data exfiltration or reconnaissance activities.
+dns,2,2,"The query involves a suspicious domain name that appears to be encoded or obfuscated, which could indicate phishing or malware activity."
+dns,0,0,
+dns,0,8,Multiple failed DNS queries for internal mail servers from an unusual IP address may indicate reconnaissance or scanning activity.
+dns,0,0,The log entries appear to be normal DNS queries for external domains without any signs of malicious activity such as repeated failed lookups or unusual domain names associated with known threats.
+dns,0,0,The log entries appear to be normal DNS queries for external domains from a consistent internal IP address. There are no signs of unusual or repetitive requests that would indicate scanning or reconnaissance activities.
+dns,0,0,"The log entries are typical DNS queries for known domains related to security services (OCSP, CDN) and do not indicate any malicious activity."
+dns,0,0,The log entries appear to be normal DNS queries for known Mozilla services without any signs of unusual or malicious activity.
+dns,0,0,
+dns,0,3,Repeated queries for clarity.azurefd.net from the same IP could indicate reconnaissance activity.
