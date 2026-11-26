@@ -1,0 +1,33 @@
+source,attack,model,version,lines,recall
+auth,privilege_escalation,Isolation Forest,default,3,0.0
+auth,privilege_escalation,Isolation Forest,tuned,3,1.0
+auth,privilege_escalation,Logistic Regression,default,3,0.0
+auth,privilege_escalation,Logistic Regression,tuned,3,0.3333333333333333
+auth,privilege_escalation,Random Forest,default,3,0.0
+auth,privilege_escalation,Random Forest,tuned,3,0.0
+auth,privilege_escalation,Autoencoder,default,3,0.0
+auth,privilege_escalation,Autoencoder,tuned,3,1.0
+dns,dnsteal,Isolation Forest,default,17201,0.0007557700133713157
+dns,dnsteal,Isolation Forest,tuned,17201,0.8984361374338701
+dns,dnsteal,Logistic Regression,default,17201,0.9995349107610023
+dns,dnsteal,Logistic Regression,tuned,17201,0.9992442299866287
+dns,dnsteal,Random Forest,default,17201,1.0
+dns,dnsteal,Random Forest,tuned,17201,1.0
+dns,dnsteal,Autoencoder,default,17201,1.0
+dns,dnsteal,Autoencoder,tuned,17201,0.9994186384512528
+apache,dirb,Isolation Forest,default,1435,0.0
+apache,dirb,Isolation Forest,tuned,1435,0.01951219512195122
+apache,dirb,Logistic Regression,default,1435,1.0
+apache,dirb,Logistic Regression,tuned,1435,1.0
+apache,dirb,Random Forest,default,1435,1.0
+apache,dirb,Random Forest,tuned,1435,1.0
+apache,dirb,Autoencoder,default,1435,1.0
+apache,dirb,Autoencoder,tuned,1435,1.0
+apache,wpscan,Isolation Forest,default,828,0.008454106280193236
+apache,wpscan,Isolation Forest,tuned,828,0.10507246376811594
+apache,wpscan,Logistic Regression,default,828,1.0
+apache,wpscan,Logistic Regression,tuned,828,1.0
+apache,wpscan,Random Forest,default,828,1.0
+apache,wpscan,Random Forest,tuned,828,1.0
+apache,wpscan,Autoencoder,default,828,1.0
+apache,wpscan,Autoencoder,tuned,828,1.0

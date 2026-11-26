@@ -34,6 +34,33 @@ labelled "attack".
 
 ## How to run
 
+### Shuffled packet evaluation
+
+Run `python run_temporal.py --split packets --trials 8 --device cpu`.
+The 96 variable-duration packets keep equal UTC timestamps together. The split uses
+source and class counts to distribute whole packets across training (54),
+validation (13) and test (29). Each partition contains normal and attack rows
+for all three sources. Only one auth attack row is available for validation.
+Features using recent history restart at each packet boundary. The same attack
+can span several packets. See [packet results](results/packets/results.md) and
+[packet assignments](results/packets/packet_assignment.csv).
+
+### Chronological evaluation and hyperparameter optimization
+
+```bash
+python run_temporal.py --split chronological --trials 8 --device cpu
+```
+
+This new experiment writes `results/temporal/` and `models/temporal/`, keeping
+the historical random-split outputs intact. It partitions all data into 96
+whole UTC hours: 53 training hours, one excluded hour, 13 validation hours,
+one excluded hour, and 28 test hours. Cuts are based on calendar time, not
+labels. Hyperparameters are selected on validation only; the test period is
+not used for tuning. Each model uses the same training rows for its default
+and tuned versions. `search_trials.csv` and `manifest.json` record the search.
+
+### Historical random-split experiment
+
 ```bash
 pip install -r requirements.txt
 python scripts/download_data.py        # ~50 MB, only the needed files from the 7 GB zip
@@ -85,6 +112,8 @@ report/report.md     written report
 
 ## Results
 
-The [saved results](results/results.md) show the latest experiment run. The
+The [chronological results](results/temporal/results.md) compare hourly future
+holdout and hyperparameter search.
+The [historical results](results/results.md) use random line splitting. The
 [one-page progress report](report/progress_report.docx) and [final report](report/report.md)
 document the original experiment, which included custom rules.

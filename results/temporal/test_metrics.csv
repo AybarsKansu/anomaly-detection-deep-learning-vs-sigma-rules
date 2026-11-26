@@ -1,0 +1,28 @@
+task,source,model,version,split,precision,recall,f1,fpr,TP,FP,FN,TN,false_alerts_per_day
+hourly/apache,apache,Isolation Forest,default,test,0.9943130412304512,0.9997400909681612,0.997019180922758,0.0644216691068814,7693,44,2,639,42.26300986092428
+hourly/apache,apache,Isolation Forest,tuned,test,0.999083129584352,0.4248213125406108,0.596152092641561,0.0043923865300146,3269,3,4426,680,2.881568854153928
+hourly/apache,apache,Logistic Regression,default,test,0.0,0.0,0.0,0.0,0,0,7695,683,0.0
+hourly/apache,apache,Logistic Regression,tuned,test,0.0,0.0,0.0,0.0,0,0,7695,683,0.0
+hourly/apache,apache,Random Forest,default,test,0.0,0.0,0.0,0.0,0,0,7695,683,0.0
+hourly/apache,apache,Random Forest,tuned,test,0.0,0.0,0.0,0.0,0,0,7695,683,0.0
+hourly/apache,apache,Autoencoder,default,test,0.9993506493506492,1.0,0.9996752192270216,0.007320644216691,7695,5,0,678,4.802614756923214
+hourly/apache,apache,Autoencoder,tuned,test,1.0,0.9980506822612084,0.9990243902439024,0.0,7680,0,15,683,0.0
+hourly/apache,apache,SigmaHQ,unchanged,test,1.0,0.4149447693307342,0.5865172667156503,0.0,3193,0,4502,683,0.0
+hourly/auth,auth,Isolation Forest,default,test,0.8888888888888888,1.0,0.9411764705882352,0.0057803468208092,8,1,0,172,0.8679753269976492
+hourly/auth,auth,Isolation Forest,tuned,test,0.0,0.0,0.0,0.0,0,0,8,173,0.0
+hourly/auth,auth,Logistic Regression,default,test,0.0,0.0,0.0,0.0,0,0,8,173,0.0
+hourly/auth,auth,Logistic Regression,tuned,test,0.0,0.0,0.0,0.0,0,0,8,173,0.0
+hourly/auth,auth,Random Forest,default,test,0.0,0.0,0.0,0.0,0,0,8,173,0.0
+hourly/auth,auth,Random Forest,tuned,test,0.0,0.0,0.0,0.0,0,0,8,173,0.0
+hourly/auth,auth,Autoencoder,default,test,1.0,0.25,0.4,0.0,2,0,6,173,0.0
+hourly/auth,auth,Autoencoder,tuned,test,0.875,0.875,0.875,0.0057803468208092,7,1,1,172,0.8679753269976492
+hourly/auth,auth,SigmaHQ,unchanged,test,0.0,0.0,0.0,0.0,0,0,8,173,0.0
+hourly/dns,dns,Isolation Forest,default,test,0.0525053943898345,0.0182454386403399,0.0270804995672066,0.0681179654239274,219,3952,11784,54065,3390.5230964769435
+hourly/dns,dns,Isolation Forest,tuned,test,0.5274078227954577,0.9402649337665584,0.6757679180887372,0.1743109778168468,11286,10113,717,47904,8676.204472335863
+hourly/dns,dns,Logistic Regression,default,test,1.0,0.9177705573606598,0.9571223771666884,0.0,11016,0,987,58017,0.0
+hourly/dns,dns,Logistic Regression,tuned,test,1.0,0.9177705573606598,0.9571223771666884,0.0,11016,0,987,58017,0.0
+hourly/dns,dns,Random Forest,default,test,1.0,0.9177705573606598,0.9571223771666884,0.0,11016,0,987,58017,0.0
+hourly/dns,dns,Random Forest,tuned,test,1.0,0.9177705573606598,0.9571223771666884,0.0,11016,0,987,58017,0.0
+hourly/dns,dns,Autoencoder,default,test,0.90837907652567,0.9375156210947264,0.9227173957607314,0.019563231466639,11253,1135,750,56882,973.745879175438
+hourly/dns,dns,Autoencoder,tuned,test,0.997309899569584,0.9266016829126053,0.9606564456920752,0.0005170898185014,11122,30,881,57987,25.73777654208206
+hourly/dns,dns,SigmaHQ,unchanged,test,0.0,0.0,0.0,0.0,0,0,12003,58017,0.0

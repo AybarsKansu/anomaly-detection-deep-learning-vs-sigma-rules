@@ -23,11 +23,13 @@ def resolve_ae_device(device):
 
 
 class IsolationForestDetector:
-    def __init__(self, contamination=0.05, *, n_estimators=DEFAULT_IF_TREES):
+    def __init__(self, contamination=0.05, *, n_estimators=DEFAULT_IF_TREES,
+                 max_samples="auto", max_features=1.0):
         # The Isolation Forest expects about 5% of lines to be outliers.
         self.model = make_pipeline(
             FunctionTransformer(np.log1p), StandardScaler(),
             IsolationForest(n_estimators=n_estimators, contamination=contamination,
+                            max_samples=max_samples, max_features=max_features,
                             random_state=SEED, n_jobs=-1))
 
     def fit(self, X, y=None):
@@ -39,12 +41,15 @@ class IsolationForestDetector:
 
 
 class SupervisedDetector:
-    def __init__(self, kind, *, rf_trees=DEFAULT_RF_TREES, lr_max_iter=DEFAULT_LR_MAX_ITER):
+    def __init__(self, kind, *, rf_trees=DEFAULT_RF_TREES, lr_max_iter=DEFAULT_LR_MAX_ITER,
+                 C=1.0, class_weight="balanced", max_depth=None,
+                 min_samples_leaf=1, max_features="sqrt"):
         if kind == "logreg":
-            classifier = LogisticRegression(max_iter=lr_max_iter, class_weight="balanced")
+            classifier = LogisticRegression(max_iter=lr_max_iter, class_weight=class_weight, C=C)
         else:
             classifier = RandomForestClassifier(
-                n_estimators=rf_trees, random_state=SEED, n_jobs=-1, class_weight="balanced"
+                n_estimators=rf_trees, random_state=SEED, n_jobs=-1, class_weight=class_weight,
+                max_depth=max_depth, min_samples_leaf=min_samples_leaf, max_features=max_features
             )
         self.model = make_pipeline(FunctionTransformer(np.log1p), StandardScaler(), classifier)
 
@@ -63,13 +68,13 @@ class SupervisedDetector:
 
 
 class Autoencoder(nn.Module):
-    def __init__(self, n):
+    def __init__(self, n, bottleneck=8):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(n, 64), nn.ReLU(),
             nn.Linear(64, 32), nn.ReLU(),
-            nn.Linear(32, 8), nn.ReLU(),
-            nn.Linear(8, 32), nn.ReLU(),
+            nn.Linear(32, bottleneck), nn.ReLU(),
+            nn.Linear(bottleneck, 32), nn.ReLU(),
             nn.Linear(32, 64), nn.ReLU(),
             nn.Linear(64, n),
         )
@@ -80,12 +85,13 @@ class Autoencoder(nn.Module):
 
 class AutoencoderDetector:
     def __init__(self, epochs=DEFAULT_AE_EPOCHS, batch_size=256, lr=1e-3, percentile=99.0,
-                 *, device="auto"):
+                 *, device="auto", bottleneck=8):
         self.epochs = epochs
         self.batch_size = batch_size
         self.lr = lr
         self.percentile = percentile
         self.device = device
+        self.bottleneck = bottleneck
 
     def fit(self, X, y):
         """Uses only the normal lines (y == 0)."""
@@ -100,7 +106,7 @@ class AutoencoderDetector:
 
         self.scaler = make_pipeline(FunctionTransformer(np.log1p), StandardScaler()).fit(training)
         data = self._tensor(training, device)
-        self.model = Autoencoder(data.shape[1]).to(device)
+        self.model = Autoencoder(data.shape[1], self.bottleneck).to(device)
         optimizer = torch.optim.Adam(self.model.parameters(), lr=self.lr)
         for _ in range(self.epochs):
             order = torch.randperm(len(data), device=device)
@@ -110,7 +116,8 @@ class AutoencoderDetector:
                 loss = ((self.model(batch) - batch) ** 2).mean()
                 loss.backward()
                 optimizer.step()
-        self.threshold = np.percentile(self.score(calibration), self.percentile)
+        self.calibration_errors_ = self.score(calibration)
+        self.threshold = np.percentile(self.calibration_errors_, self.percentile)
         return self
 
     def _tensor(self, X, device):

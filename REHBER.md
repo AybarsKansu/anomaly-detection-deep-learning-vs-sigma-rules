@@ -1,5 +1,14 @@
 # Proje Rehberi
 
+Güncel deney 287.658 satırı değişken süreli 96 pakete ayırıyor. Aynı
+saniyedeki tüm kayıtlar aynı pakette kalıyor. Paketlerin 54'ü eğitime, 13'ü
+doğrulamaya, 29'u teste gidiyor. Kaynak ve sınıf sayılarına göre seçilen
+karışık dağılım ile her kaynakta her bölümde iki sınıfın da örneği var.
+Aynı saldırı oturumunun farklı saniyeleri farklı kümelerde bulunabilir.
+Sonuçlar [paket deneyinde](results/packets/results.md), önceki zamandan
+sonraki zamana yapılan ayrı karşılaştırma [kronolojik deneyde](results/temporal/results.md).
+Aşağıdaki rehber ilk rastgele satır bölmesini anlatır.
+
 Bu dosya, kodu okumaya başlamadan önce projenin ne yaptığını ve nasıl
 yaptığını anlatıyor. Önerilen okuma sırası en alttaki bölümde.
 
