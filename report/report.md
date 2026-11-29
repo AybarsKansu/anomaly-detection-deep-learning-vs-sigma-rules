@@ -93,11 +93,16 @@ Two properties of this data shaped the whole project:
 
 ### Train / test split
 
-The lines were split randomly into 70% training and 30% test, stratified by
-source and attack type, so that even rare attack types like the web shell
-upload appear in both parts. A time-based split was not possible because every
-attack step except `dnsteal` happens within one hour on one day. Section 5.4
-discusses the consequences of this choice.
+The original experiment used a random 70% development / 30% test split,
+stratified by source and attack type. The reproduced Random Forest baseline
+reserves about 20% of the development rows for validation.
+
+The follow-up Random Forest experiment uses a single chronological cutoff
+across all three sources. It trains on the earliest 70% of rows and tests on
+the latest 30%, starting on 23 January 2022 at 17:56:04 UTC. Rows with the
+same timestamp stay on the same side of the cutoff. The experiment also uses
+a shorter early training period that approximately matches the random
+baseline's training size and evaluates it on the same chronological test set.
 
 ## 3. Methodology
 
@@ -372,6 +377,31 @@ alerts per day that an analyst would otherwise read by hand.
 All non-LLM detectors process the 4 days of logs in a few seconds. The LLM
 would need about 16 hours.
 
+### 4.7 Random Forest on the chronological test set
+
+Each run uses the same features and 100-tree Random Forest per source. The
+60-second context features use only the current and preceding rows, and
+preprocessing is fitted on the training rows.
+
+| Split | Train rows | Test rows | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|
+| Random stratified | 161,087 | 86,298 | 0.9965 | 0.9951 | 0.9958 |
+| Chronological, matched training size | 161,080 | 86,298 | 1.0000 | 0.5856 | 0.7387 |
+| Chronological, full early period | 201,360 | 86,298 | 1.0000 | 0.5856 | 0.7387 |
+
+The chronological split reduced F1 by 0.2571 and missed 8,690 of 20,972 attack
+rows. Apache and auth had no positive training examples, so their detectors
+predicted normal for every test row. All 12,282 true positives came from
+`dnsteal`, the only attack type present in both periods. Recall was 0.9995 for
+`dnsteal` and zero for the other nine test attack types.
+
+The random split puts attack rows from the same scenario and attack types on
+both sides. The chronological test also changes the mix of attacks and leaves
+several types entirely unseen during training. Together these results show
+that the random-split score overstates performance on this later period. The
+score difference combines the effects of the split and the change in attack
+coverage. [Results by source and attack type](../results/rf_time_split.md)
+
 ## 5. Discussion
 
 ### 5.1 Rules vs. ML
@@ -418,8 +448,11 @@ hour instead of per line) before they are usable.
 
 * **One scenario, one simulated network, one attacker script.** Results on a
   real network would be lower, especially for the supervised models.
-* **Random line split.** Very similar attack lines appear in both training and
-  test data, which makes the supervised models look better than they are.
+* **Split sensitivity.** The random line split can place very similar attack
+  rows in training and test. The chronological follow-up in Section 4.7 tests
+  later events from the same scenario. The ongoing `dnsteal` activity spans
+  both periods, so the test measures performance on a mix of continuing
+  activity and attack types first observed after the cutoff.
 * **The labels are dominated by `dnsteal`.** That is why I report recall per
   attack type.
 * **Simple features and default hyperparameters.** No tuning was done, which
@@ -490,7 +523,9 @@ loaded this way.
 On the same labelled attack data, Sigma rules, classical ML, an autoencoder
 and an LLM behave very differently. Rules were precise and easy to explain
 but covered only the behaviour they were written for, and they were easy to
-evade. Supervised models reached an overall F1 of about 0.99 on the random test split.
+evade. Random Forest reached an F1 of 0.9958 on the random test split and 0.7387
+on the chronological test. All detections in the chronological test were from
+the `dnsteal` activity that was already present during training.
 Unsupervised anomaly detection failed when attacks were not rare. A local
 LLM found 96% of the attack lines in a sample without any training and gave
 readable explanations, but it raised more false alerts than the trained

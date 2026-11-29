@@ -51,6 +51,10 @@ the CPU. The experiment keeps the original test set and reserves about 20% of
 the remaining rows for validation. The results report compares training and
 validation scores by model and log source.
 
+To reproduce the Random Forest comparison between random and chronological
+splits, run `python run_rf_time_split.py`. The comparison includes overall
+scores, per-source results and recall by attack type. [Chronological evaluation](results/rf_time_split.md)
+
 The LLM part needs [Ollama](https://ollama.com) running locally with the model
 installed (it is skipped automatically otherwise):
 
