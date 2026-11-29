@@ -1,0 +1,281 @@
+{
+  "created_utc": "2026-11-26T14:20:05.698021+00:00",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "sklearn": "1.7.2",
+  "pandas": "2.3.2",
+  "numpy": "2.3.1",
+  "trials": 8,
+  "hourly_cut_indices": [
+    53,
+    67
+  ],
+  "gap_hours": 1,
+  "search_spaces": {
+    "Isolation Forest": {
+      "n_estimators": [
+        100,
+        200,
+        400
+      ],
+      "contamination": [
+        0.01,
+        0.05,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "max_samples": [
+        256,
+        1024
+      ],
+      "max_features": [
+        0.7,
+        1.0
+      ]
+    },
+    "Logistic Regression": {
+      "C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "Random Forest": {
+      "rf_trees": [
+        100,
+        200,
+        400
+      ],
+      "max_depth": [
+        null,
+        8,
+        16
+      ],
+      "min_samples_leaf": [
+        1,
+        2,
+        5
+      ],
+      "max_features": [
+        "sqrt",
+        1.0
+      ]
+    },
+    "Autoencoder": {
+      "epochs": [
+        10,
+        20,
+        40
+      ],
+      "batch_size": [
+        256,
+        1024
+      ],
+      "lr": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "bottleneck": [
+        4,
+        8,
+        16
+      ]
+    }
+  },
+  "data_sha256": "cb7073e09bde4bc6e5c77304c0963e48f27a127b72dae4b12247a83585fca104",
+  "selection": "validation F1, then lower FPR; without positive validation: minimum FPR",
+  "refit_on_validation": false,
+  "tasks": [
+    {
+      "task": "hourly/apache",
+      "source": "apache",
+      "protocol": "blind_hourly_future_holdout",
+      "counts": {
+        "train": {
+          "rows": 2014,
+          "positive": 0,
+          "negative": 2014
+        },
+        "validation": {
+          "rows": 667,
+          "positive": 0,
+          "negative": 667
+        },
+        "test": {
+          "rows": 8378,
+          "positive": 7695,
+          "negative": 683
+        },
+        "gap": {
+          "rows": 71,
+          "positive": 0,
+          "negative": 71
+        }
+      },
+      "validation_start_utc": "2022-01-23T06:00:00+00:00",
+      "test_start_utc": "2022-01-23T20:00:00+00:00",
+      "selected": {
+        "Isolation Forest": {
+          "params": {
+            "n_estimators": 100,
+            "max_samples": 256,
+            "max_features": 0.7,
+            "contamination": 0.01
+          },
+          "search_s": 3.6423491999998987,
+          "fitted_candidates": 9
+        },
+        "Logistic Regression": {
+          "params": {},
+          "search_s": 0.0013120000000981236,
+          "fitted_candidates": 1
+        },
+        "Random Forest": {
+          "params": {},
+          "search_s": 0.0006108000000040192,
+          "fitted_candidates": 1
+        },
+        "Autoencoder": {
+          "params": {
+            "percentile": 99.5
+          },
+          "search_s": 7.1542022000001,
+          "fitted_candidates": 9
+        }
+      }
+    },
+    {
+      "task": "hourly/auth",
+      "source": "auth",
+      "protocol": "blind_hourly_future_holdout",
+      "counts": {
+        "train": {
+          "rows": 345,
+          "positive": 0,
+          "negative": 345
+        },
+        "validation": {
+          "rows": 90,
+          "positive": 0,
+          "negative": 90
+        },
+        "test": {
+          "rows": 181,
+          "positive": 8,
+          "negative": 173
+        },
+        "gap": {
+          "rows": 12,
+          "positive": 0,
+          "negative": 12
+        }
+      },
+      "validation_start_utc": "2022-01-23T06:00:00+00:00",
+      "test_start_utc": "2022-01-23T20:00:00+00:00",
+      "selected": {
+        "Isolation Forest": {
+          "params": {
+            "n_estimators": 100,
+            "max_samples": 256,
+            "max_features": 0.7,
+            "contamination": 0.01
+          },
+          "search_s": 2.9641346999999314,
+          "fitted_candidates": 9
+        },
+        "Logistic Regression": {
+          "params": {},
+          "search_s": 0.0010617999998885352,
+          "fitted_candidates": 1
+        },
+        "Random Forest": {
+          "params": {},
+          "search_s": 0.0003251999999065447,
+          "fitted_candidates": 1
+        },
+        "Autoencoder": {
+          "params": {
+            "lr": 0.003,
+            "epochs": 40,
+            "bottleneck": 8,
+            "batch_size": 256,
+            "percentile": 99.0
+          },
+          "search_s": 0.8305995999999141,
+          "fitted_candidates": 9
+        }
+      }
+    },
+    {
+      "task": "hourly/dns",
+      "source": "dns",
+      "protocol": "blind_hourly_future_holdout",
+      "counts": {
+        "train": {
+          "rows": 149132,
+          "positive": 32819,
+          "negative": 116313
+        },
+        "validation": {
+          "rows": 49776,
+          "positive": 7983,
+          "negative": 41793
+        },
+        "test": {
+          "rows": 70020,
+          "positive": 12003,
+          "negative": 58017
+        },
+        "gap": {
+          "rows": 6972,
+          "positive": 1230,
+          "negative": 5742
+        }
+      },
+      "validation_start_utc": "2022-01-23T06:00:00+00:00",
+      "test_start_utc": "2022-01-23T20:00:00+00:00",
+      "selected": {
+        "Isolation Forest": {
+          "params": {
+            "n_estimators": 100,
+            "max_samples": 256,
+            "max_features": 0.7,
+            "contamination": 0.3
+          },
+          "search_s": 27.75175050000007,
+          "fitted_candidates": 9
+        },
+        "Logistic Regression": {
+          "params": {},
+          "search_s": 2.1499300000000403,
+          "fitted_candidates": 9
+        },
+        "Random Forest": {
+          "params": {},
+          "search_s": 30.54159840000011,
+          "fitted_candidates": 9
+        },
+        "Autoencoder": {
+          "params": {
+            "lr": 0.001,
+            "epochs": 40,
+            "bottleneck": 16,
+            "batch_size": 1024,
+            "percentile": 99.9
+          },
+          "search_s": 140.20636100000002,
+          "fitted_candidates": 9
+        }
+      }
+    }
+  ]
+}

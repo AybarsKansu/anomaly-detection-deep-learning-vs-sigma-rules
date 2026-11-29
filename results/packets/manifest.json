@@ -1,0 +1,281 @@
+{
+  "created_utc": "2026-11-26T15:08:39.319072+00:00",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "sklearn": "1.7.2",
+  "pandas": "2.3.2",
+  "numpy": "2.3.1",
+  "trials": 8,
+  "split_method": "packets",
+  "search_spaces": {
+    "Isolation Forest": {
+      "n_estimators": [
+        100,
+        200,
+        400
+      ],
+      "contamination": [
+        0.01,
+        0.05,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "max_samples": [
+        256,
+        1024
+      ],
+      "max_features": [
+        0.7,
+        1.0
+      ]
+    },
+    "Logistic Regression": {
+      "C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "Random Forest": {
+      "rf_trees": [
+        100,
+        200,
+        400
+      ],
+      "max_depth": [
+        null,
+        8,
+        16
+      ],
+      "min_samples_leaf": [
+        1,
+        2,
+        5
+      ],
+      "max_features": [
+        "sqrt",
+        1.0
+      ]
+    },
+    "Autoencoder": {
+      "epochs": [
+        10,
+        20,
+        40
+      ],
+      "batch_size": [
+        256,
+        1024
+      ],
+      "lr": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "bottleneck": [
+        4,
+        8,
+        16
+      ]
+    }
+  },
+  "data_sha256": "cb7073e09bde4bc6e5c77304c0963e48f27a127b72dae4b12247a83585fca104",
+  "selection": "validation F1, then lower FPR; without positive validation: minimum FPR",
+  "refit_on_validation": false,
+  "tasks": [
+    {
+      "task": "packets/auth",
+      "source": "auth",
+      "protocol": "packets",
+      "counts": {
+        "train": {
+          "rows": 346,
+          "positive": 4,
+          "negative": 342
+        },
+        "validation": {
+          "rows": 82,
+          "positive": 1,
+          "negative": 81
+        },
+        "test": {
+          "rows": 200,
+          "positive": 3,
+          "negative": 197
+        }
+      },
+      "selected": {
+        "Isolation Forest": {
+          "params": {
+            "n_estimators": 100,
+            "max_samples": 1024,
+            "max_features": 1.0,
+            "contamination": 0.1
+          },
+          "search_s": 2.6184266999998727,
+          "fitted_candidates": 9
+        },
+        "Logistic Regression": {
+          "params": {
+            "class_weight": null,
+            "C": 100.0
+          },
+          "search_s": 0.09487330000047223,
+          "fitted_candidates": 9
+        },
+        "Random Forest": {
+          "params": {},
+          "search_s": 4.177289000000201,
+          "fitted_candidates": 9
+        },
+        "Autoencoder": {
+          "params": {
+            "lr": 0.003,
+            "epochs": 40,
+            "bottleneck": 8,
+            "batch_size": 1024,
+            "percentile": 95.0
+          },
+          "search_s": 4.4123711000002,
+          "fitted_candidates": 9
+        }
+      }
+    },
+    {
+      "task": "packets/dns",
+      "source": "dns",
+      "protocol": "packets",
+      "counts": {
+        "train": {
+          "rows": 155867,
+          "positive": 30011,
+          "negative": 125856
+        },
+        "validation": {
+          "rows": 35869,
+          "positive": 6823,
+          "negative": 29046
+        },
+        "test": {
+          "rows": 84164,
+          "positive": 17201,
+          "negative": 66963
+        }
+      },
+      "selected": {
+        "Isolation Forest": {
+          "params": {
+            "n_estimators": 100,
+            "max_samples": 256,
+            "max_features": 0.7,
+            "contamination": 0.3
+          },
+          "search_s": 28.499562899999546,
+          "fitted_candidates": 9
+        },
+        "Logistic Regression": {
+          "params": {
+            "class_weight": null,
+            "C": 100.0
+          },
+          "search_s": 4.412382200000138,
+          "fitted_candidates": 9
+        },
+        "Random Forest": {
+          "params": {
+            "rf_trees": 400,
+            "min_samples_leaf": 5,
+            "max_features": 1.0,
+            "max_depth": null
+          },
+          "search_s": 76.07841929999995,
+          "fitted_candidates": 9
+        },
+        "Autoencoder": {
+          "params": {
+            "lr": 0.001,
+            "epochs": 40,
+            "bottleneck": 16,
+            "batch_size": 1024,
+            "percentile": 99.9
+          },
+          "search_s": 142.02875249999943,
+          "fitted_candidates": 9
+        }
+      }
+    },
+    {
+      "task": "packets/apache",
+      "source": "apache",
+      "protocol": "packets",
+      "counts": {
+        "train": {
+          "rows": 6464,
+          "positive": 4518,
+          "negative": 1946
+        },
+        "validation": {
+          "rows": 1429,
+          "positive": 914,
+          "negative": 515
+        },
+        "test": {
+          "rows": 3237,
+          "positive": 2263,
+          "negative": 974
+        }
+      },
+      "selected": {
+        "Isolation Forest": {
+          "params": {
+            "n_estimators": 100,
+            "max_samples": 256,
+            "max_features": 1.0,
+            "contamination": 0.3
+          },
+          "search_s": 3.8229445999995733,
+          "fitted_candidates": 9
+        },
+        "Logistic Regression": {
+          "params": {},
+          "search_s": 0.1778506999999081,
+          "fitted_candidates": 9
+        },
+        "Random Forest": {
+          "params": {
+            "rf_trees": 200,
+            "min_samples_leaf": 2,
+            "max_features": 1.0,
+            "max_depth": 16
+          },
+          "search_s": 4.876635499999793,
+          "fitted_candidates": 9
+        },
+        "Autoencoder": {
+          "params": {
+            "percentile": 99.0
+          },
+          "search_s": 2.489088499999525,
+          "fitted_candidates": 9
+        }
+      }
+    }
+  ],
+  "packets": 96,
+  "candidates": 30000,
+  "target_fractions": [
+    0.56,
+    0.14,
+    0.3
+  ],
+  "context": "reset at each packet boundary",
+  "assignment": "packet_assignment.csv"
+}

@@ -1,5 +1,9 @@
 # Machine Learning, Sigma Rules and LLMs for Log-Based Attack Detection
 
+> Historical random-split report. The follow-up chronological evaluation and
+> hyperparameter search are in [results/temporal/results.md](../results/temporal/results.md).
+
+
 **Student:** Aybars Kansu Han, 231401022
 **Course:** BIL 420, Fall 2026
 
